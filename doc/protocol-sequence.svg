@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1130" viewBox="0 0 820 1130" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="14">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#222"/></marker></defs>
+<rect width="820" height="1130" fill="#ffffff"/>
+<text x="410.0" y="26" text-anchor="middle" font-size="16" font-weight="bold">Протокол сетевого калькулятора: диаграмма последовательности</text>
+<rect x="40" y="42" width="220" height="32" rx="4" fill="#e8f0fe" stroke="#335"/>
+<text x="150" y="63" text-anchor="middle" font-weight="bold">Клиент (client)</text>
+<line x1="150" y1="74" x2="150" y2="1110" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="560" y="42" width="220" height="32" rx="4" fill="#e8f0fe" stroke="#335"/>
+<text x="670" y="63" text-anchor="middle" font-weight="bold">Сервер (поток)</text>
+<line x1="670" y1="74" x2="670" y2="1110" stroke="#888" stroke-dasharray="5,4"/>
+<rect x="20" y="88" width="780" height="22" fill="#f1f1f1"/>
+<text x="30" y="104" font-style="italic" fill="#333">Установка соединения</text>
+<line x1="150" y1="160" x2="670" y2="160" stroke="#555" stroke-width="3"/>
+<text x="410.0" y="153" text-anchor="middle" fill="#333">TCP: connect(2) / accept(2); сервер создаёт поток для клиента</text>
+<rect x="20" y="178" width="780" height="22" fill="#f1f1f1"/>
+<text x="30" y="194" font-style="italic" fill="#333">Представление</text>
+<line x1="150" y1="250" x2="668" y2="250" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="244" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">HELLO алиса</text>
+<line x1="670" y1="300" x2="152" y2="300" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="294" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#135200">OK NEW   (или OK KNOWN, если пользователь уже известен)</text>
+<rect x="20" y="318" width="780" height="22" fill="#f1f1f1"/>
+<text x="30" y="334" font-style="italic" fill="#333">Работа (повторяется сколько угодно раз)</text>
+<line x1="150" y1="390" x2="668" y2="390" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="384" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">SET X 2+3*4</text>
+<line x1="670" y1="440" x2="152" y2="440" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="434" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#135200">OK 14</text>
+<line x1="150" y1="490" x2="668" y2="490" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="484" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">CALC (X-4)/2</text>
+<line x1="670" y1="540" x2="152" y2="540" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="534" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#135200">OK 5</text>
+<line x1="150" y1="590" x2="668" y2="590" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="584" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">SHOW</text>
+<line x1="670" y1="640" x2="152" y2="640" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="634" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#135200">OK X=14 Y=undef Z=undef</text>
+<line x1="150" y1="690" x2="668" y2="690" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="684" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">CALC 1/0</text>
+<line x1="670" y1="740" x2="152" y2="740" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="734" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#a8071a">ERR DIV_ZERO деление на ноль</text>
+<rect x="20" y="758" width="780" height="22" fill="#f1f1f1"/>
+<text x="30" y="774" font-style="italic" fill="#333">Тестирование производительности (HELLO не нужен)</text>
+<line x1="150" y1="830" x2="668" y2="830" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="824" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">PERF xxxxxxxxxxxxxxxx</text>
+<line x1="670" y1="880" x2="152" y2="880" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="874" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#135200">OK</text>
+<rect x="20" y="898" width="780" height="22" fill="#f1f1f1"/>
+<text x="30" y="914" font-style="italic" fill="#333">Завершение</text>
+<line x1="150" y1="970" x2="668" y2="970" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="410.0" y="964" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#003a8c">BYE</text>
+<line x1="670" y1="1020" x2="152" y2="1020" stroke="#222" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#a)"/>
+<text x="410.0" y="1014" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, Courier New, monospace" fill="#135200">OK BYE</text>
+<line x1="150" y1="1070" x2="670" y2="1070" stroke="#555" stroke-width="3"/>
+<text x="410.0" y="1063" text-anchor="middle" fill="#333">close(2): сервер закрывает сокет, поток завершается</text>
+</svg>

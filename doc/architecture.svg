@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" font-family="DejaVu Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="900" height="620" fill="#fff"/>
+<text x="450.0" y="24" text-anchor="middle" font-size="16" font-weight="bold">Декомпозиция приложения: модули и зависимости</text>
+<rect x="15" y="40" width="290" height="545" rx="8" fill="#f6fbff" stroke="#9bc"/><text x="160.0" y="60" text-anchor="middle" font-weight="bold" fill="#246">КЛИЕНТ  (src/client)</text>
+<rect x="320" y="40" width="270" height="545" rx="8" fill="#fcfcf4" stroke="#bb9"/><text x="455.0" y="60" text-anchor="middle" font-weight="bold" fill="#650">ОБЩАЯ ЧАСТЬ  (src/common)</text>
+<rect x="605" y="40" width="280" height="545" rx="8" fill="#f7fff6" stroke="#9b9"/><text x="745.0" y="60" text-anchor="middle" font-weight="bold" fill="#260">СЕРВЕР  (src/server, src/model)</text>
+<rect x="40" y="80" width="240" height="52" rx="5" fill="#e3efff" stroke="#334"/>
+<text x="160.0" y="100" text-anchor="middle" font-weight="bold" font-size="13">client_main.cpp</text>
+<text x="160.0" y="118" text-anchor="middle" font-size="12" fill="#333">ключи -h -p -u -t -s -v</text>
+<rect x="40" y="170" width="240" height="70" rx="5" fill="#e3efff" stroke="#334"/>
+<text x="160.0" y="190" text-anchor="middle" font-weight="bold" font-size="13">ConsoleUI</text>
+<text x="160.0" y="208" text-anchor="middle" font-size="12" fill="#333">ввод команд, перевод в протокол,</text>
+<text x="160.0" y="224" text-anchor="middle" font-size="12" fill="#333">вывод ответов, история</text>
+<rect x="40" y="280" width="240" height="70" rx="5" fill="#e3efff" stroke="#334"/>
+<text x="160.0" y="300" text-anchor="middle" font-weight="bold" font-size="13">Client</text>
+<text x="160.0" y="318" text-anchor="middle" font-size="12" fill="#333">connect, exchange(),</text>
+<text x="160.0" y="334" text-anchor="middle" font-size="12" fill="#333">performanceTest()</text>
+<line x1="160" y1="132" x2="160" y2="170" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="160" y1="240" x2="160" y2="280" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="160" y="505" text-anchor="middle" font-size="12" fill="#555">Client и ConsoleUI независимы:</text>
+<text x="160" y="521" text-anchor="middle" font-size="12" fill="#555">интерфейс лишь вызывает</text>
+<text x="160" y="537" text-anchor="middle" font-size="12" fill="#555">Client::exchange()</text>
+<rect x="345" y="200" width="220" height="70" rx="5" fill="#fff7d6" stroke="#334"/>
+<text x="455.0" y="220" text-anchor="middle" font-weight="bold" font-size="13">protocol.hpp</text>
+<text x="455.0" y="238" text-anchor="middle" font-size="12" fill="#333">команды, коды ошибок,</text>
+<text x="455.0" y="254" text-anchor="middle" font-size="12" fill="#333">константы, имя пользователя</text>
+<rect x="345" y="300" width="220" height="90" rx="5" fill="#fff7d6" stroke="#334"/>
+<text x="455.0" y="320" text-anchor="middle" font-weight="bold" font-size="13">net_utils</text>
+<text x="455.0" y="338" text-anchor="middle" font-size="12" fill="#333">LineReader (границы сообщений)</text>
+<text x="455.0" y="354" text-anchor="middle" font-size="12" fill="#333">sendAll / sendLine</text>
+<text x="455.0" y="370" text-anchor="middle" font-size="12" fill="#333">makeAddress</text>
+<rect x="345" y="440" width="220" height="50" rx="25" fill="#eee" stroke="#555"/><text x="455" y="470" text-anchor="middle" font-weight="bold">TCP-соединение</text>
+<text x="455" y="560" text-anchor="middle" font-size="12" fill="#555">сплошная стрелка — вызов,</text>
+<text x="455" y="576" text-anchor="middle" font-size="12" fill="#555">штриховая — использование</text>
+<rect x="630" y="80" width="230" height="52" rx="5" fill="#e6f8e3" stroke="#334"/>
+<text x="745.0" y="100" text-anchor="middle" font-weight="bold" font-size="13">server_main.cpp</text>
+<text x="745.0" y="118" text-anchor="middle" font-size="12" fill="#333">ключи -h -p -f -q, SIGPIPE</text>
+<rect x="630" y="160" width="230" height="86" rx="5" fill="#e6f8e3" stroke="#334"/>
+<text x="745.0" y="180" text-anchor="middle" font-weight="bold" font-size="12">MultithreadCalculatorServer</text>
+<text x="745.0" y="198" text-anchor="middle" font-size="12" fill="#333">TCP-сервер: accept(2) в цикле,</text>
+<text x="745.0" y="214" text-anchor="middle" font-size="12" fill="#333">std::thread на каждого клиента</text>
+<rect x="630" y="276" width="230" height="64" rx="5" fill="#e6f8e3" stroke="#334"/>
+<text x="745.0" y="296" text-anchor="middle" font-weight="bold" font-size="13">CommandProcessor</text>
+<text x="745.0" y="314" text-anchor="middle" font-size="12" fill="#333">разбор команд протокола,</text>
+<text x="745.0" y="330" text-anchor="middle" font-size="12" fill="#333">состояние соединения (имя)</text>
+<rect x="630" y="370" width="105" height="70" rx="5" fill="#e6f8e3" stroke="#334"/>
+<text x="682.5" y="390" text-anchor="middle" font-weight="bold" font-size="13">Expression</text>
+<text x="682.5" y="408" text-anchor="middle" font-size="12" fill="#333">Parser</text>
+<text x="682.5" y="424" text-anchor="middle" font-size="12" fill="#333">вычисление</text>
+<rect x="755" y="370" width="105" height="70" rx="5" fill="#e6f8e3" stroke="#334"/>
+<text x="807.5" y="390" text-anchor="middle" font-weight="bold" font-size="13">UserStore</text>
+<text x="807.5" y="408" text-anchor="middle" font-size="12" fill="#333">mutex + файл</text>
+<text x="807.5" y="424" text-anchor="middle" font-size="12" fill="#333">X, Y, Z</text>
+<rect x="755" y="480" width="105" height="44" rx="5" fill="#f0f0f0" stroke="#334"/>
+<text x="807.5" y="500" text-anchor="middle" font-weight="bold" font-size="13">users.db</text>
+<text x="807.5" y="518" text-anchor="middle" font-size="12" fill="#333">текстовый файл</text>
+<line x1="745" y1="132" x2="745" y2="160" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="745" y1="246" x2="745" y2="276" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="690" y1="340" x2="690" y2="370" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="805" y1="340" x2="805" y2="370" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="805" y1="440" x2="805" y2="480" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="745" y="548" text-anchor="middle" font-size="12" fill="#555">Один поток = одно соединение =</text>
+<text x="745" y="564" text-anchor="middle" font-size="12" fill="#555">один CommandProcessor. Общий для всех</text>
+<text x="745" y="580" text-anchor="middle" font-size="12" fill="#555">потоков объект — только UserStore.</text>
+<line x1="280" y1="315" x2="345" y2="345" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="280" y1="205" x2="345" y2="235" stroke="#333" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<line x1="630" y1="200" x2="565" y2="255" stroke="#333" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<line x1="630" y1="300" x2="565" y2="345" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="160" y1="350" x2="345" y2="455" stroke="#333" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a)"/>
+<line x1="565" y1="465" x2="630" y2="225" stroke="#333" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#a)"/>
+</svg>

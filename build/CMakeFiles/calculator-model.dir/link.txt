@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcalculator-model.a "CMakeFiles/calculator-model.dir/src/model/expression_parser.cpp.o" "CMakeFiles/calculator-model.dir/src/model/user_store.cpp.o"
+/usr/bin/ranlib libcalculator-model.a

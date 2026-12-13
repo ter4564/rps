@@ -1,0 +1,1 @@
+/usr/bin/c++  -Wall -Wextra -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/client.dir/link.d CMakeFiles/client.dir/src/client/client.cpp.o CMakeFiles/client.dir/src/client/console_ui.cpp.o CMakeFiles/client.dir/src/client/client_main.cpp.o -o client  libcalculator-common.a

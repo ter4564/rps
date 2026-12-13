@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcalculator-common.a "CMakeFiles/calculator-common.dir/src/common/net_utils.cpp.o"
+/usr/bin/ranlib libcalculator-common.a

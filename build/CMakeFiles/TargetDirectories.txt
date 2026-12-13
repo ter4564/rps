@@ -1,0 +1,6 @@
+/home/sergey/RPS/calculator_app/build/CMakeFiles/calculator-common.dir
+/home/sergey/RPS/calculator_app/build/CMakeFiles/calculator-model.dir
+/home/sergey/RPS/calculator_app/build/CMakeFiles/multithread-calculator-server.dir
+/home/sergey/RPS/calculator_app/build/CMakeFiles/client.dir
+/home/sergey/RPS/calculator_app/build/CMakeFiles/edit_cache.dir
+/home/sergey/RPS/calculator_app/build/CMakeFiles/rebuild_cache.dir
